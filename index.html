@@ -228,6 +228,71 @@
         transition: opacity .35s ease, transform .35s ease;
       }
       #photoToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      /* ---------- music panel & gesture guide ---------- */
+      .music-card {
+        width: min(480px, 94vw); max-height: 86dvh; overflow: auto;
+        background: linear-gradient(160deg, #2b0f1e, #17060f);
+        border: 1px solid rgba(255, 143, 191, 0.55); border-radius: 16px;
+        padding: 24px 22px 20px; text-align: center;
+        box-shadow: 0 24px 60px rgba(0,0,0,.7), 0 0 40px rgba(255, 92, 158, 0.15);
+      }
+      .mc-title { font-size: 20px; letter-spacing: .12em; color: #ffc7dd; margin: 0 0 16px; }
+      .mc-sub { font-size: 13px; letter-spacing: .18em; color: #ffb9d4; margin: 18px 0 4px; text-align: left; }
+      .search-row { display: flex; gap: 8px; }
+      .search-row input {
+        flex: 1 1 auto; min-width: 0; min-height: 42px; padding: 8px 14px;
+        border-radius: 999px; border: 1px solid rgba(255, 183, 213, 0.5);
+        background: rgba(255,255,255,0.06); color: #ffe9f3;
+        font-family: inherit; font-size: 14.5px; outline: none;
+      }
+      .search-row input::placeholder { color: rgba(255, 214, 232, 0.45); }
+      .search-btn {
+        flex: none; min-height: 42px; padding: 8px 20px;
+        font-family: inherit; font-size: 14.5px; letter-spacing: .08em;
+        color: #ffd6e8; background: rgba(255, 92, 158, 0.18);
+        border: 1px solid rgba(255, 143, 191, 0.6); border-radius: 999px; cursor: pointer;
+      }
+      .search-btn:hover { background: rgba(255, 92, 158, 0.32); }
+      .music-note { font-size: 12.5px; color: rgba(255, 214, 232, 0.65); margin: 10px 2px 0; line-height: 1.6; text-align: left; }
+      .song-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+      .song-item {
+        display: flex; align-items: center; gap: 10px; width: 100%;
+        padding: 10px 14px; border-radius: 12px; text-align: left;
+        border: 1px solid rgba(255, 183, 213, 0.35); background: rgba(255,255,255,0.04);
+        color: #f6e8ef; font-family: inherit; font-size: 14.5px; cursor: pointer;
+      }
+      .song-item:hover { background: rgba(255, 92, 158, 0.14); }
+      .song-item.playing { border-color: #ff8fbf; background: rgba(255, 92, 158, 0.24); }
+      .song-item .s-name { flex: 1 1 auto; min-width: 0; line-height: 1.45; }
+      .song-item .s-artist { display: block; font-size: 12px; color: rgba(255, 214, 232, 0.6); margin-top: 2px; }
+      .song-item .s-tag {
+        flex: none; font-size: 11.5px; color: #ffb9d4; white-space: nowrap;
+        border: 1px solid rgba(255, 183, 213, 0.5); padding: 3px 9px; border-radius: 999px;
+      }
+      .now-playing { font-size: 13.5px; color: #ffc7dd; margin: 14px 2px 0; min-height: 1.4em; }
+      .player-bar {
+        display: flex; align-items: center; gap: 8px; margin-top: 14px;
+        padding: 10px 12px; border-radius: 12px;
+        border: 1px solid rgba(255, 143, 191, 0.5); background: rgba(255, 92, 158, 0.12);
+      }
+      .player-bar[hidden] { display: none; }
+      .pb-info { flex: 1 1 auto; min-width: 0; text-align: left; font-size: 13.5px; color: #ffd6e8; line-height: 1.45; }
+      .pb-btn {
+        flex: none; font-family: inherit; font-size: 13.5px; padding: 7px 14px;
+        border-radius: 999px; border: 1px solid rgba(255, 183, 213, 0.55);
+        background: rgba(255,255,255,0.06); color: #ffe9f3; cursor: pointer; white-space: nowrap;
+      }
+      .pb-btn:hover { background: rgba(255, 92, 158, 0.25); }
+      .pb-btn:disabled { opacity: .45; cursor: default; }
+      .gesture-list { text-align: left; }
+      .g-row {
+        display: flex; align-items: center; gap: 12px; padding: 9px 2px;
+        border-bottom: 1px solid rgba(255, 183, 213, 0.14); font-size: 14.5px;
+      }
+      .g-row:last-child { border-bottom: none; }
+      .g-ico { font-size: 22px; width: 36px; text-align: center; flex: none; }
+      .g-name { flex: none; width: 92px; color: #ffe9f3; }
+      .g-desc { color: rgba(255, 214, 232, 0.72); line-height: 1.5; }
       #camPreview {
         position: fixed; top: 58px; right: 12px; z-index: 35;
         width: 108px; height: 81px; object-fit: cover;
@@ -285,77 +350,6 @@
         display: none; padding: 10px 14px; border-radius: 8px;
         background: rgba(90, 10, 30, .92); color: #ffe3ee; font-size: 13px;
       }
-      /* ---------- gesture guide + music picker ---------- */
-      #guideBtn {
-        position: fixed; top: 58px; left: 12px; z-index: 40;
-        min-height: 38px; padding: 7px 14px; border-radius: 999px;
-        font-family: inherit; font-size: 13.5px; letter-spacing: .05em; color: #ffd6e8;
-        background: rgba(20, 8, 16, 0.62); border: 1px solid rgba(255, 143, 191, 0.45);
-        cursor: pointer; backdrop-filter: blur(6px);
-      }
-      #guideBtn:hover { background: rgba(255, 92, 158, 0.22); }
-      .guide-card { text-align: left; }
-      .music-card {
-        width: min(480px, 94vw); max-height: 86dvh; overflow: auto;
-        background: linear-gradient(160deg, #2b0f1e, #17060f);
-        border: 1px solid rgba(255, 143, 191, 0.55); border-radius: 16px;
-        padding: 24px 22px 20px; text-align: center;
-        box-shadow: 0 24px 60px rgba(0,0,0,.7), 0 0 40px rgba(255, 92, 158, 0.15);
-      }
-      .mc-title { font-size: 20px; letter-spacing: .12em; color: #ffc7dd; margin: 0 0 16px; }
-      .guide-card .mc-title { text-align: center; }
-      .mc-sub { font-size: 13px; letter-spacing: .18em; color: #ffb9d4; margin: 18px 0 4px; text-align: left; }
-      .mc-note { font-size: 13px; line-height: 1.8; color: rgba(246,232,239,.75); margin: 14px 0 0; }
-      .search-row { display: flex; gap: 8px; }
-      .search-row input {
-        flex: 1 1 auto; min-width: 0; min-height: 42px; padding: 8px 14px;
-        border-radius: 999px; border: 1px solid rgba(255, 183, 213, 0.5);
-        background: rgba(255,255,255,0.06); color: #ffe9f3;
-        font-family: inherit; font-size: 14.5px; outline: none;
-      }
-      .search-row input::placeholder { color: rgba(255, 214, 232, 0.45); }
-      .search-btn {
-        flex: none; min-height: 42px; padding: 8px 20px;
-        font-family: inherit; font-size: 14.5px; letter-spacing: .08em;
-        color: #ffd6e8; background: rgba(255, 92, 158, 0.18);
-        border: 1px solid rgba(255, 143, 191, 0.6); border-radius: 999px; cursor: pointer;
-      }
-      .search-btn:hover { background: rgba(255, 92, 158, 0.32); }
-      .music-note { font-size: 12.5px; color: rgba(255, 214, 232, 0.65); margin: 10px 2px 0; line-height: 1.6; text-align: left; }
-      .song-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-      .song-item {
-        display: flex; align-items: center; gap: 10px; width: 100%;
-        padding: 10px 14px; border-radius: 12px; text-align: left;
-        border: 1px solid rgba(255, 183, 213, 0.35); background: rgba(255,255,255,0.04);
-        color: #f6e8ef; font-family: inherit; font-size: 14.5px; cursor: pointer;
-      }
-      .song-item:hover { background: rgba(255, 92, 158, 0.14); }
-      .song-item.playing { border-color: #ff8fbf; background: rgba(255, 92, 158, 0.24); }
-      .song-item .s-name { flex: 1 1 auto; min-width: 0; line-height: 1.45; }
-      .song-item .s-artist { display: block; font-size: 12px; color: rgba(255, 214, 232, 0.6); margin-top: 2px; }
-      .song-item .s-tag {
-        flex: none; font-size: 11.5px; color: #ffb9d4; white-space: nowrap;
-        border: 1px solid rgba(255, 183, 213, 0.5); padding: 3px 9px; border-radius: 999px;
-      }
-      .now-playing { font-size: 13.5px; color: #ffc7dd; margin: 14px 2px 0; min-height: 1.4em; }
-      .player-bar {
-        display: flex; align-items: center; gap: 8px; margin-top: 14px;
-        padding: 10px 12px; border-radius: 12px;
-        border: 1px solid rgba(255, 143, 191, 0.5); background: rgba(255, 92, 158, 0.12);
-      }
-      .player-bar[hidden] { display: none; }
-      .pb-info { flex: 1 1 auto; min-width: 0; text-align: left; font-size: 13.5px; color: #ffd6e8; line-height: 1.45; }
-      .pb-btn {
-        flex: none; font-family: inherit; font-size: 13.5px; padding: 7px 14px;
-        border-radius: 999px; border: 1px solid rgba(255, 183, 213, 0.55);
-        background: rgba(255,255,255,0.06); color: #ffe9f3; cursor: pointer; white-space: nowrap;
-      }
-      .pb-btn:hover { background: rgba(255, 92, 158, 0.25); }
-      .pb-btn:disabled { opacity: .45; cursor: default; }
-      .guide-list { list-style: none; margin: 0; padding: 0; }
-      .guide-list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,143,191,.14); font-size: 15px; color: #f6e8ef; }
-      .guide-list .g-ico { font-size: 21px; width: 30px; text-align: center; flex: none; }
-      .music-card .card-close, .guide-card .card-close { display: block; margin: 20px auto 0; }
       /* ---------- mobile ---------- */
       @media (max-width: 980px) {
         body { overflow: auto; }
@@ -391,7 +385,6 @@
     <div class="glow-bg"></div>
     <div id="errBox"></div>
     <div id="gestureTag">✋ 手势未开启</div>
-    <button id="guideBtn" type="button">🖐 手势大全</button>
     <video id="camPreview" playsinline muted></video>
     <input type="file" id="photoInput" accept="image/*" hidden />
     <main class="layout">
@@ -427,7 +420,10 @@
           <button class="dbtn" id="gestureBtn" type="button">✋ 手势控制</button>
           <button class="dbtn" id="musicBtn" type="button">🎵 音乐</button>
         </div>
-        <div class="dock-hint">拖拽旋转 · 滚轮 / 双指缩放 · 点一下树身擦出星光 · 点照片卡放大看</div>
+        <div class="btn-row">
+          <button class="dbtn" id="gestureListBtn" type="button">📖 手势大全</button>
+        </div>
+        <div class="dock-hint">拖拽旋转 · 滚轮 / 双指缩放 · 点一下树身擦出星光 · 点照片卡放大看<br />照片保存在本机浏览器里，下次打开还在</div>
       </div>
 
       <section class="msg-wrap" aria-label="祝福">
@@ -451,24 +447,17 @@
       </div>
     </div>
     <div id="photoToast" role="status" aria-live="polite"></div>
-    <div class="overlay" id="guideOverlay" role="dialog" aria-label="手势大全">
-      <div class="bless-card guide-card">
-        <p class="mc-title">🖐 手势大全</p>
-        <ul class="guide-list">
-          <li><span class="g-ico">🖐️</span><span>张开手掌停住 — 散成星云</span></li>
-          <li><span class="g-ico">✊</span><span>握拳 — 聚成圣诞树</span></li>
-          <li><span class="g-ico">↔️</span><span>张掌滑动 — 树跟着滑动方向旋转</span></li>
-          <li><span class="g-ico">✌️</span><span>剪刀手 — 放一朵烟花</span></li>
-          <li><span class="g-ico">👍</span><span>点赞 — 下一场爱心雨</span></li>
-          <li><span class="g-ico">☝️</span><span>食指指向 — 指尖星光点亮树身</span></li>
-          <li><span class="g-ico">🙌</span><span>双手开合 — 拉开放大、合拢缩小</span></li>
-          <li><span class="g-ico">👋</span><span>挥手摇一摇 — 摇落一片雪花</span></li>
-          <li><span class="g-ico">🪝</span><span>勾一勾食指 — 随机抽一张挂好的照片</span></li>
-        </ul>
-        <p class="mc-note">先点下面「✋ 手势控制」打开摄像头，识别到的手势名字会实时显示在右上角。识别不了也没关系，下面的按钮都照常用。</p>
-        <button class="card-close" id="guideClose" type="button">知道啦</button>
+    <div class="overlay" id="lightbox" role="dialog" aria-label="照片放大">
+      <div class="lb-wrap">
+        <img id="lightImg" alt="放大的照片" />
+        <div class="lb-actions">
+          <button class="lb-btn danger" id="lbDelete" type="button">🗑 删除这张</button>
+          <button class="lb-btn" id="lbReplace" type="button">🔄 换一张</button>
+          <button class="lb-btn" id="lbClose" type="button">关闭</button>
+        </div>
       </div>
     </div>
+
     <div class="overlay" id="musicOverlay" role="dialog" aria-label="选择音乐">
       <div class="music-card">
         <h2 class="mc-title">🎵 选一首歌</h2>
@@ -494,13 +483,22 @@
         <button class="card-close" id="musicClose" type="button">关闭</button>
       </div>
     </div>
-    <div class="overlay" id="lightbox" role="dialog" aria-label="照片放大">
-      <div class="lb-wrap">
-        <img id="lightImg" alt="放大的照片" />
-        <div class="lb-actions">
-          <button class="lb-btn danger" id="lbDelete" type="button">🗑 删除这张</button>
-          <button class="lb-btn" id="lbClose" type="button">关闭</button>
+    <div class="overlay" id="gestureOverlay" role="dialog" aria-label="手势大全">
+      <div class="music-card">
+        <h2 class="mc-title">✋ 手势大全</h2>
+        <div class="gesture-list">
+          <div class="g-row"><span class="g-ico">🖐️</span><span class="g-name">张开手掌</span><span class="g-desc">圣诞树散成星云</span></div>
+          <div class="g-row"><span class="g-ico">✊</span><span class="g-name">握拳</span><span class="g-desc">星云聚回圣诞树</span></div>
+          <div class="g-row"><span class="g-ico">👋</span><span class="g-name">手掌滑动</span><span class="g-desc">手往哪边滑，树就往哪边转，360° 都可以</span></div>
+          <div class="g-row"><span class="g-ico">✌️</span><span class="g-name">剪刀手</span><span class="g-desc">放一朵烟花</span></div>
+          <div class="g-row"><span class="g-ico">👍</span><span class="g-name">点赞</span><span class="g-desc">下一场爱心雨</span></div>
+          <div class="g-row"><span class="g-ico">☝️</span><span class="g-name">食指指向</span><span class="g-desc">指尖出现星光，指到哪、哪里的树身就亮起来</span></div>
+          <div class="g-row"><span class="g-ico">👆</span><span class="g-name">勾一勾食指</span><span class="g-desc">食指弯曲勾一勾，随机抽一张挂好的照片飞出来放大看</span></div>
+          <div class="g-row"><span class="g-ico">👐</span><span class="g-name">双手开合</span><span class="g-desc">两只手拉开就放大，合拢就缩小</span></div>
+          <div class="g-row"><span class="g-ico">🙌</span><span class="g-name">挥手摇一摇</span><span class="g-desc">手掌左右快速摇动，摇落一片雪花</span></div>
         </div>
+        <p class="music-note">先点下面的「✋ 手势控制」打开摄像头，再对着镜头做手势就行；识别不到也没关系，下面的按钮都还能用。</p>
+        <button class="card-close" id="gestureClose" type="button">知道啦</button>
       </div>
     </div>
 
@@ -972,148 +970,6 @@
           spkGeo.attributes.position.needsUpdate = true;
         }
 
-        /* ---- gesture effects: fireworks / heart rain / shaken snow ---- */
-        function sparkleAtNDC(nx, ny) {
-          raycaster.setFromCamera({ x: nx, y: ny }, camera);
-          var hits = raycaster.intersectObject(coneMesh, false);
-          if (hits.length) spawnSparkles(group.worldToLocal(hits[0].point.clone()), 5, 0.5);
-        }
-        // fireworks: coloured burst pool
-        var FW_N = 700, fwPos = new Float32Array(FW_N * 3), fwVel = new Float32Array(FW_N * 3),
-            fwLife = new Float32Array(FW_N), fwCol = new Float32Array(FW_N * 3), fwCursor = 0;
-        for (var fwi = 0; fwi < FW_N; fwi++) fwPos[fwi * 3 + 1] = -999;
-        var fwGeo = new THREE.BufferGeometry();
-        fwGeo.setAttribute('position', new THREE.BufferAttribute(fwPos, 3));
-        fwGeo.setAttribute('color', new THREE.BufferAttribute(fwCol, 3));
-        var fwPts = new THREE.Points(fwGeo, new THREE.PointsMaterial({
-          size: 0.09, map: dotTex, vertexColors: true, transparent: true, opacity: 0.95,
-          depthWrite: false, blending: THREE.AdditiveBlending
-        }));
-        fwPts.frustumCulled = false;
-        scene.add(fwPts);
-        var FW_COLORS = [[1, 0.45, 0.7], [1, 0.82, 0.4], [1, 1, 1], [0.55, 0.85, 1], [1, 0.6, 0.85]];
-        function spawnFirework() {
-          var ox = (Math.random() - 0.5) * 5.6, oy = 2.4 + Math.random() * 2.6, oz = (Math.random() - 0.5) * 2;
-          var col = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
-          for (var k = 0; k < 130; k++) {
-            var idx = fwCursor; fwCursor = (fwCursor + 1) % FW_N;
-            var i3 = idx * 3;
-            fwPos[i3] = ox; fwPos[i3 + 1] = oy; fwPos[i3 + 2] = oz;
-            var th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), sp = 1.1 + Math.random() * 1.8;
-            fwVel[i3] = Math.sin(ph) * Math.cos(th) * sp;
-            fwVel[i3 + 1] = Math.cos(ph) * sp;
-            fwVel[i3 + 2] = Math.sin(ph) * Math.sin(th) * sp;
-            fwLife[idx] = 1.1 + Math.random() * 0.9;
-            fwCol[i3] = col[0]; fwCol[i3 + 1] = col[1]; fwCol[i3 + 2] = col[2];
-          }
-          fwGeo.attributes.color.needsUpdate = true;
-        }
-        // heart rain: pink heart sprites falling from the sky
-        function makeHeartTexture() {
-          var c = document.createElement('canvas'); c.width = c.height = 128;
-          var g = c.getContext('2d');
-          g.beginPath();
-          for (var k = 0; k <= 60; k++) {
-            var t = k / 60 * Math.PI * 2;
-            var hx = 16 * Math.pow(Math.sin(t), 3);
-            var hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-            var px = 64 + hx * 3.4, py = 64 - hy * 3.4;
-            if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
-          }
-          g.closePath();
-          g.fillStyle = '#ff5c9e'; g.fill();
-          g.lineWidth = 3; g.strokeStyle = '#ffd6e8'; g.stroke();
-          return new THREE.CanvasTexture(c);
-        }
-        var heartTex = makeHeartTexture();
-        var heartRain = [], heartRainUntil = -1;
-        for (var hri = 0; hri < 34; hri++) {
-          var hsp = new THREE.Sprite(new THREE.SpriteMaterial({
-            map: heartTex, transparent: true, opacity: 0.95, depthWrite: false
-          }));
-          hsp.scale.set(0.5, 0.5, 1);
-          hsp.position.set(0, 999, 0);
-          scene.add(hsp);
-          heartRain.push({ sprite: hsp, vy: 0, phase: Math.random() * 6.28, active: false });
-        }
-        function startHeartRain(nowSec) {
-          heartRainUntil = nowSec + 5;
-          heartRain.forEach(function (h) {
-            h.active = true;
-            h.sprite.position.set((Math.random() - 0.5) * 9.5, 5.5 + Math.random() * 5.5, (Math.random() - 0.5) * 3);
-            h.vy = 0.85 + Math.random() * 0.7;
-          });
-        }
-        // shaken snow: white flakes knocked off the tree
-        var SB_N = 420, sbPos = new Float32Array(SB_N * 3), sbVel = new Float32Array(SB_N * 3),
-            sbLife = new Float32Array(SB_N), sbCursor = 0;
-        for (var sbi = 0; sbi < SB_N; sbi++) sbPos[sbi * 3 + 1] = -999;
-        var sbGeo = new THREE.BufferGeometry();
-        sbGeo.setAttribute('position', new THREE.BufferAttribute(sbPos, 3));
-        var sbPts = new THREE.Points(sbGeo, new THREE.PointsMaterial({
-          size: 0.075, map: dotTex, color: 0xffffff, transparent: true, opacity: 0.9, depthWrite: false
-        }));
-        sbPts.frustumCulled = false;
-        group.add(sbPts);
-        function spawnShakeSnow(count) {
-          for (var k = 0; k < count; k++) {
-            var idx = sbCursor; sbCursor = (sbCursor + 1) % SB_N;
-            var i3 = idx * 3;
-            var hh = Math.random(), aa = Math.random() * Math.PI * 2, rr = R * (1 - hh) + 0.1;
-            sbPos[i3] = Math.cos(aa) * rr;
-            sbPos[i3 + 1] = BASE_Y + hh * H;
-            sbPos[i3 + 2] = Math.sin(aa) * rr;
-            sbVel[i3] = Math.cos(aa) * (0.3 + Math.random() * 0.5);
-            sbVel[i3 + 1] = -0.2 - Math.random() * 0.4;
-            sbVel[i3 + 2] = Math.sin(aa) * (0.3 + Math.random() * 0.5);
-            sbLife[idx] = 1.3 + Math.random() * 0.7;
-          }
-        }
-        var shakeAmp = 0, shakeSnowAt = 0;
-        function triggerShake() { shakeAmp = 1; spawnShakeSnow(170); }
-        function updateEffects(dt, now) {
-          var i, i3;
-          for (i = 0; i < FW_N; i++) {
-            if (fwLife[i] <= 0) continue;
-            fwLife[i] -= dt; i3 = i * 3;
-            if (fwLife[i] <= 0) { fwPos[i3 + 1] = -999; continue; }
-            fwVel[i3 + 1] -= 1.4 * dt;
-            fwVel[i3] *= 0.99; fwVel[i3 + 2] *= 0.99;
-            fwPos[i3] += fwVel[i3] * dt;
-            fwPos[i3 + 1] += fwVel[i3 + 1] * dt;
-            fwPos[i3 + 2] += fwVel[i3 + 2] * dt;
-          }
-          fwGeo.attributes.position.needsUpdate = true;
-          heartRain.forEach(function (h) {
-            if (!h.active) return;
-            var p = h.sprite.position;
-            p.y -= h.vy * dt;
-            p.x += Math.sin(now * 2.2 + h.phase) * dt * 0.5;
-            h.sprite.material.rotation = Math.sin(now * 1.6 + h.phase) * 0.35;
-            if (p.y < -5.2) {
-              if (now < heartRainUntil) { p.y = 5.5 + Math.random() * 2; p.x = (Math.random() - 0.5) * 9.5; }
-              else { h.active = false; p.y = 999; }
-            }
-          });
-          for (i = 0; i < SB_N; i++) {
-            if (sbLife[i] <= 0) continue;
-            sbLife[i] -= dt; i3 = i * 3;
-            if (sbLife[i] <= 0) { sbPos[i3 + 1] = -999; continue; }
-            sbVel[i3 + 1] -= 0.75 * dt;
-            sbPos[i3] += sbVel[i3] * dt + Math.sin(now * 3 + i) * dt * 0.15;
-            sbPos[i3 + 1] += sbVel[i3 + 1] * dt;
-            sbPos[i3 + 2] += sbVel[i3 + 2] * dt;
-          }
-          sbGeo.attributes.position.needsUpdate = true;
-          if (shakeAmp > 0.02) {
-            group.rotation.z = Math.sin(now * 36) * 0.05 * shakeAmp;
-            shakeAmp = Math.max(0, shakeAmp - dt * 0.55);
-            if (now - shakeSnowAt > 0.16 && shakeAmp > 0.35) { shakeSnowAt = now; spawnShakeSnow(26); }
-          } else {
-            group.rotation.z = 0;
-          }
-        }
-
         /* ---- invisible cone for tap raycasts ---- */
         var coneMesh = new THREE.Mesh(
           new THREE.ConeGeometry(R + 0.3, H + 0.4, 20, 1, true),
@@ -1125,15 +981,44 @@
         /* ---- user photo polaroids hung on the tree (up to 6 at once) ---- */
         var MAX_PHOTOS = 6;
         var photos = []; // { mesh, dataUrl, slot }
-        // photos persist in this browser (local storage on this device), so
-        // they are still hanging here next time the page opens on this phone
-        var PHOTO_KEY = 'song-gei-ou-jiao-ni:photos:v1';
-        function savePhotos() {
+        /* photos persist in this browser's localStorage (compressed first),
+           so they are still hanging on the tree next time the page opens */
+        var PHOTO_KEY = 'xinyu-tree-photos-v1';
+        function loadStoredPhotos() {
           try {
-            localStorage.setItem(PHOTO_KEY, JSON.stringify(photos.map(function (p) { return p.dataUrl; })));
+            var raw = window.localStorage.getItem(PHOTO_KEY);
+            if (!raw) return [];
+            var arr = JSON.parse(raw);
+            if (!Array.isArray(arr)) return [];
+            return arr.filter(function (u) { return typeof u === 'string' && u.indexOf('data:image/') === 0; }).slice(0, MAX_PHOTOS);
+          } catch (e) { return []; }
+        }
+        function saveStoredPhotos() {
+          try {
+            window.localStorage.setItem(PHOTO_KEY, JSON.stringify(photos.map(function (p) { return p.dataUrl; })));
           } catch (e) {
-            showPhotoToast('这台手机的浏览器存不下更多照片啦，这张先挂着，下次打开可能要重新加');
+            showPhotoToast('这台浏览器的存储空间满了，这张照片没能存下来');
           }
+        }
+        // shrink a picked photo before it is hung/stored, so 6 of them fit
+        function compressPhotoFile(file, cb) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            var raw = String(reader.result);
+            var img = new Image();
+            img.onload = function () {
+              var maxSide = 560;
+              var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+              var w = Math.max(1, Math.round(img.width * scale));
+              var h = Math.max(1, Math.round(img.height * scale));
+              var c = document.createElement('canvas'); c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              cb(c.toDataURL('image/jpeg', 0.74));
+            };
+            img.onerror = function () { cb(raw); };
+            img.src = raw;
+          };
+          reader.readAsDataURL(file);
         }
         var photoToast = document.getElementById('photoToast');
         var photoToastTimer = null;
@@ -1169,13 +1054,43 @@
           var idx = photos.indexOf(entry);
           if (idx < 0) return;
           photos.splice(idx, 1);
-          savePhotos();
           group.remove(entry.mesh);
           if (entry.mesh.material.map) entry.mesh.material.map.dispose();
           entry.mesh.material.dispose();
           entry.mesh.geometry.dispose();
+          saveStoredPhotos();
         }
-        function hangPhoto(dataUrl) {
+        function buildPolaroidTexture(img) {
+          var c = document.createElement('canvas'); c.width = 440; c.height = 540;
+          var g = c.getContext('2d');
+          g.fillStyle = '#fff8fb'; g.fillRect(0, 0, 440, 540);
+          var side = Math.min(img.width, img.height);
+          g.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 24, 24, 392, 392);
+          g.fillStyle = '#b0527c';
+          g.font = '600 30px "Noto Serif SC", serif';
+          g.textAlign = 'center';
+          g.fillText('Merry Christmas', 220, 478);
+          var tex = new THREE.CanvasTexture(c);
+          tex.anisotropy = 4;
+          return tex;
+        }
+        var replaceTargetEntry = null;
+        function replacePhoto(entry, dataUrl) {
+          var img = new Image();
+          img.onload = function () {
+            var old = entry.mesh.material.map;
+            entry.mesh.material.map = buildPolaroidTexture(img);
+            entry.mesh.material.needsUpdate = true;
+            if (old) old.dispose();
+            entry.dataUrl = dataUrl;
+            saveStoredPhotos();
+            spawnSparkles(entry.mesh.position, 40, 1);
+            showPhotoToast('已经换好啦，其他照片都没动');
+          };
+          img.onerror = function () { showPhotoToast('这张照片没换成功，再试一次吧'); };
+          img.src = dataUrl;
+        }
+        function hangPhoto(dataUrl, skipSave) {
           if (photos.length >= MAX_PHOTOS) {
             showPhotoToast('已经挂满 6 张啦，先删掉一张再挂新的吧');
             return;
@@ -1187,17 +1102,7 @@
               showPhotoToast('已经挂满 6 张啦，先删掉一张再挂新的吧');
               return;
             }
-            var c = document.createElement('canvas'); c.width = 440; c.height = 540;
-            var g = c.getContext('2d');
-            g.fillStyle = '#fff8fb'; g.fillRect(0, 0, 440, 540);
-            var side = Math.min(img.width, img.height);
-            g.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 24, 24, 392, 392);
-            g.fillStyle = '#b0527c';
-            g.font = '600 30px "Noto Serif SC", serif';
-            g.textAlign = 'center';
-            g.fillText('Merry Christmas', 220, 478);
-            var tex = new THREE.CanvasTexture(c);
-            tex.anisotropy = 4;
+            var tex = buildPolaroidTexture(img);
             var mesh = new THREE.Mesh(
               new THREE.PlaneGeometry(1.15, 1.41),
               new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })
@@ -1209,11 +1114,13 @@
             var entry = { mesh: mesh, dataUrl: dataUrl, slot: slot };
             mesh.userData.photoEntry = entry;
             photos.push(entry);
-            savePhotos();
+            if (!skipSave) saveStoredPhotos();
             spawnSparkles(mesh.position, 40, 1);
           };
           img.src = dataUrl;
         }
+        // restore the photos saved in this browser on previous visits
+        loadStoredPhotos().forEach(function (u) { hangPhoto(u, true); });
 
         /* ============ helpers ============ */
         function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
@@ -1476,7 +1383,18 @@
             nebulaMix += (nebulaTarget - nebulaMix) * Math.min(1, dt * 1.7);
             if (Math.abs(nebulaTarget - nebulaMix) < 0.002) nebulaMix = nebulaTarget;
             updateSparkles(dt);
-            updateEffects(dt, now);
+            updateHeartRain(dt, nowMs);
+            if (fingerGlow.material.opacity > 0) fingerGlow.material.opacity = Math.max(0, fingerGlow.material.opacity - dt * 2.4);
+            // shake-the-tree: quick jitter + a burst of fast snow while it lasts
+            if (nowMs < shakeUntil) {
+              var sk = (shakeUntil - nowMs) / 750;
+              group.position.x = Math.sin(nowMs * 0.085) * 0.07 * sk;
+              group.position.y = Math.cos(nowMs * 0.11) * 0.03 * sk;
+              snowBoost = 3.2;
+            } else {
+              group.position.x = 0; group.position.y = 0;
+              snowBoost = Math.max(1, snowBoost - dt * 5);
+            }
 
             // star twinkle (two layers out of phase)
             starsA.material.opacity = 0.32 + 0.3 * (0.5 + 0.5 * Math.sin(now * 1.4));
@@ -1485,7 +1403,7 @@
             // snow fall
             var sPos = snowGeo.attributes.position.array;
             for (var si = 0; si < SN; si++) {
-              sPos[si * 3 + 1] -= snowSpd[si] * dt;
+              sPos[si * 3 + 1] -= snowSpd[si] * snowBoost * dt;
               sPos[si * 3] += Math.sin(now * 0.8 + si) * dt * 0.12;
               if (sPos[si * 3 + 1] < -6.5) sPos[si * 3 + 1] = 6.5;
             }
@@ -1514,24 +1432,24 @@
         document.getElementById('blessClose').addEventListener('click', function () { blessOverlay.classList.remove('open'); });
         blessOverlay.addEventListener('click', function (e) { if (e.target === blessOverlay) blessOverlay.classList.remove('open'); });
 
-        var guideOverlay = document.getElementById('guideOverlay');
-        document.getElementById('guideBtn').addEventListener('click', function () { guideOverlay.classList.add('open'); });
-        document.getElementById('guideClose').addEventListener('click', function () { guideOverlay.classList.remove('open'); });
-        guideOverlay.addEventListener('click', function (e) { if (e.target === guideOverlay) guideOverlay.classList.remove('open'); });
-
         var lightbox = document.getElementById('lightbox');
         var lightImg = document.getElementById('lightImg');
         var lbDelete = document.getElementById('lbDelete');
+        var lbReplace = document.getElementById('lbReplace');
         var currentPhoto = null;
+        var drawMode = false; // lightbox opened by the beckon-gesture photo draw
         function openLightbox(src, entry) {
           lightImg.src = src;
           currentPhoto = entry || null;
-          // the delete button only appears for a hung photo, not the grabbed snapshot card
+          // delete / replace only appear for a hung photo, not the grabbed snapshot card
           if (lbDelete) lbDelete.style.display = currentPhoto ? '' : 'none';
+          if (lbReplace) lbReplace.style.display = currentPhoto ? '' : 'none';
           lightbox.classList.add('open');
         }
-        function closeLightbox() { lightbox.classList.remove('open'); currentPhoto = null; }
+        function closeLightbox() { lightbox.classList.remove('open'); currentPhoto = null; drawMode = false; }
         lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+        // a photo drawn by the beckon gesture also closes when the photo itself is tapped
+        lightImg.addEventListener('click', function () { if (drawMode) closeLightbox(); });
         document.getElementById('lbClose').addEventListener('click', closeLightbox);
         if (lbDelete) lbDelete.addEventListener('click', function () {
           if (!currentPhoto) return;
@@ -1539,6 +1457,12 @@
           closeLightbox();
           removePhoto(entry);
           showPhotoToast('已删掉这张照片，还可以再挂新的啦');
+        });
+        if (lbReplace) lbReplace.addEventListener('click', function () {
+          if (!currentPhoto) return;
+          replaceTargetEntry = currentPhoto;
+          closeLightbox();
+          photoInput.click();
         });
 
         var grabCard = document.getElementById('grabCard');
@@ -1564,45 +1488,22 @@
           }
           photoInput.click();
         });
-        // shrink before hanging so the photo fits in this browser's storage
-        function downscalePhoto(dataUrl, cb) {
-          var img = new Image();
-          img.onload = function () {
-            var max = 900, w = img.width, h = img.height;
-            var s = Math.min(1, max / Math.max(w, h));
-            if (s >= 1 && dataUrl.length < 900000) { cb(dataUrl); return; }
-            var c = document.createElement('canvas');
-            c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            cb(c.toDataURL('image/jpeg', 0.85));
-          };
-          img.onerror = function () { cb(dataUrl); };
-          img.src = dataUrl;
-        }
         photoInput.addEventListener('change', function () {
           var f = photoInput.files && photoInput.files[0];
-          if (!f) return;
-          var reader = new FileReader();
-          reader.onload = function () {
-            downscalePhoto(String(reader.result), function (small) {
-              hangPhoto(small);
-              showPhotoToast('照片挂好啦，已经存进这台手机的浏览器，下次打开还在');
-            });
-          };
-          reader.readAsDataURL(f);
           photoInput.value = '';
+          if (!f) { replaceTargetEntry = null; return; }
+          compressPhotoFile(f, function (dataUrl) {
+            if (replaceTargetEntry) {
+              var entry = replaceTargetEntry;
+              replaceTargetEntry = null;
+              replacePhoto(entry, dataUrl);
+            } else {
+              hangPhoto(dataUrl);
+            }
+          });
         });
-        // restore photos saved in this browser on earlier visits
-        try {
-          var savedPhotos = JSON.parse(localStorage.getItem(PHOTO_KEY) || '[]');
-          if (Array.isArray(savedPhotos)) {
-            savedPhotos.slice(0, MAX_PHOTOS).forEach(function (u) {
-              if (typeof u === 'string' && u.indexOf('data:image') === 0) hangPhoto(u);
-            });
-          }
-        } catch (e) { /* storage unavailable: photos just won't persist */ }
 
-        /* ---- music: ONE single player for everything — domestic search （网易云 / QQ音乐，iTunes only as backup) + built-in carols (WebAudio, full) ---- */
+        /* ---- music: ONE single player for everything — domestic search （QQ音乐 / 网易云，iTunes only as backup) + built-in carols (WebAudio, full) ---- */
         var musicBtn = document.getElementById('musicBtn');
         var musicOverlay = document.getElementById('musicOverlay');
         var nowPlayingEl = document.getElementById('nowPlaying');
@@ -1977,15 +1878,100 @@
         document.getElementById('musicClose').addEventListener('click', function () { musicOverlay.classList.remove('open'); });
         musicOverlay.addEventListener('click', function (e) { if (e.target === musicOverlay) musicOverlay.classList.remove('open'); });
 
+        /* ---- extra gesture effects: heart rain, fingertip glow, fireworks, tree shake ---- */
+        var shakeUntil = 0, snowBoost = 1, heartRainUntil = 0, lastHeartAt = 0;
+        function makeHeartTexture() {
+          var c = document.createElement('canvas'); c.width = c.height = 128;
+          var g = c.getContext('2d');
+          g.translate(64, 62); g.scale(3.2, 3.2);
+          g.beginPath();
+          g.moveTo(0, 12);
+          g.bezierCurveTo(-18, -2, -10, -15, 0, -5);
+          g.bezierCurveTo(10, -15, 18, -2, 0, 12);
+          g.closePath();
+          g.fillStyle = '#ff6fa5'; g.fill();
+          g.lineWidth = 1.1; g.strokeStyle = 'rgba(255,220,235,0.9)'; g.stroke();
+          return new THREE.CanvasTexture(c);
+        }
+        var HRN = 90;
+        var heartRainArr = new Float32Array(HRN * 3), heartRainSpd = new Float32Array(HRN);
+        for (var hri = 0; hri < HRN; hri++) {
+          heartRainArr[hri * 3] = (Math.random() - 0.5) * 13;
+          heartRainArr[hri * 3 + 1] = Math.random() * 10 - 4;
+          heartRainArr[hri * 3 + 2] = (Math.random() - 0.5) * 3 - 0.5;
+          heartRainSpd[hri] = 0.9 + Math.random() * 1.1;
+        }
+        var heartRainGeo = new THREE.BufferGeometry();
+        heartRainGeo.setAttribute('position', new THREE.BufferAttribute(heartRainArr, 3));
+        var heartRainMat = new THREE.PointsMaterial({
+          size: 0.34, map: makeHeartTexture(), color: 0xffb9d4, transparent: true,
+          opacity: 0, depthWrite: false
+        });
+        var heartRain = new THREE.Points(heartRainGeo, heartRainMat);
+        heartRain.frustumCulled = false;
+        scene.add(heartRain);
+        function startHeartRain() {
+          heartRainUntil = performance.now() + 4500;
+          var arr = heartRainGeo.attributes.position.array;
+          for (var i = 0; i < HRN; i++) {
+            arr[i * 3] = (Math.random() - 0.5) * 13;
+            arr[i * 3 + 1] = 3 + Math.random() * 6;
+          }
+          heartRainGeo.attributes.position.needsUpdate = true;
+        }
+        function updateHeartRain(dt, nowMs) {
+          var active = nowMs < heartRainUntil;
+          var target = active ? 0.95 : 0;
+          heartRainMat.opacity += (target - heartRainMat.opacity) * Math.min(1, dt * 3);
+          if (heartRainMat.opacity < 0.02 && !active) return;
+          var arr = heartRainGeo.attributes.position.array;
+          for (var i = 0; i < HRN; i++) {
+            arr[i * 3 + 1] -= heartRainSpd[i] * dt;
+            arr[i * 3] += Math.sin(nowMs * 0.0012 + i * 1.7) * dt * 0.35;
+            if (arr[i * 3 + 1] < -4.4) {
+              arr[i * 3 + 1] = 5.5 + Math.random() * 2.5;
+              arr[i * 3] = (Math.random() - 0.5) * 13;
+            }
+          }
+          heartRainGeo.attributes.position.needsUpdate = true;
+        }
+        var fingerGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: glowTex, color: 0xffd166, transparent: true, opacity: 0,
+          depthWrite: false, blending: THREE.AdditiveBlending
+        }));
+        fingerGlow.scale.set(0.85, 0.85, 1);
+        group.add(fingerGlow);
+        function launchFirework() {
+          var p = new THREE.Vector3((Math.random() - 0.5) * 3.6, 3.0 + Math.random() * 1.8, (Math.random() - 0.5) * 1.4);
+          spawnSparkles(p, 120, 2.1);
+          setTimeout(function () {
+            var p2 = new THREE.Vector3((Math.random() - 0.5) * 3.6, 2.6 + Math.random() * 1.8, (Math.random() - 0.5) * 1.4);
+            spawnSparkles(p2, 90, 1.8);
+          }, 300);
+        }
+        function shakeTree() {
+          shakeUntil = performance.now() + 750;
+          var arr = snowGeo.attributes.position.array;
+          for (var k = 0; k < 220; k++) {
+            var idx = Math.floor(Math.random() * SN);
+            arr[idx * 3] = (Math.random() - 0.5) * 6;
+            arr[idx * 3 + 1] = 2.5 + Math.random() * 3.5;
+            arr[idx * 3 + 2] = (Math.random() - 0.5) * 3;
+          }
+          snowGeo.attributes.position.needsUpdate = true;
+        }
+        /* gesture guide panel */
+        var gestureOverlay = document.getElementById('gestureOverlay');
+        document.getElementById('gestureListBtn').addEventListener('click', function () { gestureOverlay.classList.add('open'); });
+        document.getElementById('gestureClose').addEventListener('click', function () { gestureOverlay.classList.remove('open'); });
+        gestureOverlay.addEventListener('click', function (e) { if (e.target === gestureOverlay) gestureOverlay.classList.remove('open'); });
+
         /* ---- gesture control (MediaPipe Hands, loaded on demand) ---- */
         var gestureTag = document.getElementById('gestureTag');
         var gestureBtn = document.getElementById('gestureBtn');
         var camVideo = document.getElementById('camPreview');
         var gestureOn = false, gestureBusy = false, mpCamera = null, mpHands = null;
         var lastGesture = '', gestureSince = 0;
-        var lastPalm = null, palmStart = null, palmHist = [], nebulaFired = false;
-        var prevTwoDist = 0, fxCooldownUntil = 0, waveCooldownUntil = 0, lastPointAt = 0;
-        var idxFlips = [], lastIdxState = '', beckonCooldownUntil = 0;
         function setTag(txt) { gestureTag.textContent = txt; }
         function loadScript(src) {
           return new Promise(function (resolve, reject) {
@@ -1994,142 +1980,134 @@
             document.head.appendChild(s);
           });
         }
-        function classifyGesture(lm) {
+        function fingerStates(lm) {
           function d(a, b) { var dx = lm[a].x - lm[b].x, dy = lm[a].y - lm[b].y; return Math.sqrt(dx * dx + dy * dy); }
           function ext(tip, pip) { return d(tip, 0) > d(pip, 0) * 1.18; }
-          var idx = ext(8, 6), mid = ext(12, 10), ring = ext(16, 14), pinky = ext(20, 18);
-          var thumbExt = d(4, 17) > d(3, 17) * 1.08;
-          if (idx && mid && !ring && !pinky) return 'scissors';
-          if (!idx && !mid && !ring && !pinky && thumbExt && lm[4].y < lm[2].y && lm[4].y < lm[0].y - 0.05) return 'thumbsup';
-          if (idx && !mid && !ring && !pinky) return 'point';
-          if (!idx && mid && ring && pinky) return 'beckon';
-          if (idx && mid && ring && pinky) return 'open';
-          if (!idx && !mid && !ring && !pinky) return 'fist';
+          return {
+            thumb: d(4, 0) > d(3, 0) * 1.12,
+            index: ext(8, 6), middle: ext(12, 10), ring: ext(16, 14), pinky: ext(20, 18)
+          };
+        }
+        function classifyGesture(lm) {
+          var f = fingerStates(lm);
+          var extCount = (f.index ? 1 : 0) + (f.middle ? 1 : 0) + (f.ring ? 1 : 0) + (f.pinky ? 1 : 0);
+          if (f.thumb && lm[4].y < lm[3].y - 0.03 && extCount === 0) return 'thumbsup';
+          if (f.index && f.middle && !f.ring && !f.pinky) return 'scissors';
+          if (f.index && !f.middle && !f.ring && !f.pinky) return 'point';
+          if (extCount >= 4) return 'open';
+          if (extCount <= 1) return 'fist';
           return '';
         }
-        function countWaveReversals() {
-          var rev = 0, dir = 0, startX = palmHist.length ? palmHist[0].x : 0, extreme = startX;
-          for (var i = 1; i < palmHist.length; i++) {
-            var x = palmHist[i].x;
-            if (dir === 0) {
-              if (Math.abs(x - startX) > 0.045) { dir = x > startX ? 1 : -1; extreme = x; }
-            } else if (dir > 0) {
-              if (x > extreme) extreme = x;
-              else if (extreme - x > 0.045) { rev++; dir = -1; extreme = x; }
-            } else {
-              if (x < extreme) extreme = x;
-              else if (x - extreme > 0.045) { rev++; dir = 1; extreme = x; }
-            }
-          }
-          return rev;
-        }
+        var GESTURE_NAMES = {
+          open: '🖐️ 张开手掌', fist: '✊ 握拳',
+          scissors: '✌️ 剪刀手', thumbsup: '👍 点赞', point: '☝️ 食指指向', two: '👐 双手开合'
+        };
+        var prevPalm = null, lastSlideAt = 0, prevTwoDist = 0;
+        var lastFxAt = 0, tagOverrideText = '', tagOverrideUntil = 0;
+        var waveLastX = null, waveLastDir = 0, waveFlips = [];
+        function fxTag(txt) { tagOverrideText = txt; tagOverrideUntil = performance.now() + 1600; }
+        /* beckoning index finger: draw one hung photo at random and show it big */
+        var prevIdxState = '', lastHookAt = 0;
         function drawRandomPhoto() {
           if (!photos.length) {
             showPhotoToast('先挂几张照片，再勾勾手指抽一张');
-            setTag('🪝 勾手指 · 还没挂照片呢');
+            fxTag('👆 勾手指 · 还没有照片可以抽');
             return;
           }
           var entry = photos[Math.floor(Math.random() * photos.length)];
-          spawnSparkles(entry.mesh.position, 46, 1);
+          drawMode = true;
           openLightbox(entry.dataUrl, entry);
-          setTag('🪝 勾手指 · 抽到一张照片');
+          spawnSparkles(entry.mesh.position, 36, 1);
+          fxTag('👆 勾手指 · 抽到一张照片');
+        }
+        function starlightAt(lm) {
+          // fingertip (landmark 8), mirrored to match the selfie preview
+          var nx = (1 - lm[8].x) * 2 - 1, ny = -(lm[8].y * 2 - 1);
+          raycaster.setFromCamera({ x: nx, y: ny }, camera);
+          var hits = raycaster.intersectObject(coneMesh, false);
+          if (hits.length) {
+            var local = group.worldToLocal(hits[0].point.clone());
+            spawnSparkles(local, 4, 0.4);
+            fingerGlow.position.copy(local);
+            fingerGlow.material.opacity = 0.9;
+          }
         }
         function onHandResults(res) {
           if (!gestureOn) return;
           var hands = res.multiHandLandmarks || [];
           var now = performance.now();
-          // two hands in frame: spread apart to zoom in, close together to zoom out
+          if (!hands.length) {
+            setTag('✋ 手势识别中 · 把手放到镜头前');
+            lastGesture = ''; prevPalm = null; prevTwoDist = 0; waveLastX = null; prevIdxState = '';
+            return;
+          }
+          /* two hands in frame: spread apart to zoom in, close together to zoom out */
           if (hands.length >= 2) {
-            var a = hands[0][0], b = hands[1][0];
-            var dNow = Math.hypot(a.x - b.x, a.y - b.y);
-            if (prevTwoDist > 0 && dNow > 0.02) {
-              camTarget = Math.max(6.8, Math.min(16, camTarget * prevTwoDist / dNow));
-              lastInteract = elapsed;
-            }
-            prevTwoDist = dNow;
             if (lastGesture !== 'two') { lastGesture = 'two'; gestureSince = now; }
-            setTag('🙌 双手开合 · 拉开放大 / 合拢缩小');
+            var ha = hands[0][9], hb = hands[1][9];
+            var dist = Math.hypot(ha.x - hb.x, ha.y - hb.y);
+            if (prevTwoDist > 0 && dist > 0.02) {
+              camTarget = Math.max(6.8, Math.min(16, camTarget * prevTwoDist / dist));
+            }
+            prevTwoDist = dist; prevPalm = null; prevIdxState = '';
+            setTag('👐 双手开合 · 拉开放大 · 合拢缩小');
+            lastInteract = elapsed;
             return;
           }
           prevTwoDist = 0;
           var lm = hands[0];
-          if (!lm) { setTag('✋ 手势识别中 · 把手放到镜头前'); lastGesture = ''; lastPalm = null; palmHist = []; lastIdxState = ''; idxFlips = []; return; }
           var g = classifyGesture(lm);
-          if (g !== lastGesture) {
-            lastGesture = g; gestureSince = now;
-            palmStart = { x: lm[9].x, y: lm[9].y };
-            nebulaFired = false;
-            palmHist = [];
-            lastPalm = null;
+          var palm = lm[9]; // middle-finger knuckle ≈ palm centre
+          /* beckon: index goes from straight (pointing = starlight) to curled,
+             while the other fingers stay folded — that curl is the draw gesture */
+          var fsNow = fingerStates(lm);
+          var idxTipD = Math.hypot(lm[8].x - lm[0].x, lm[8].y - lm[0].y);
+          var idxPipD = Math.hypot(lm[6].x - lm[0].x, lm[6].y - lm[0].y);
+          var idxRatio = idxPipD > 0 ? idxTipD / idxPipD : 1;
+          var idxState = idxRatio > 1.15 ? 'ext' : (idxRatio < 1.0 ? 'curled' : prevIdxState);
+          if (prevIdxState === 'ext' && idxState === 'curled' && !fsNow.middle && !fsNow.ring && !fsNow.pinky
+              && now - lastHookAt > 1200) {
+            lastHookAt = now;
+            drawRandomPhoto();
           }
-          // beckoning index finger: repeated curl <-> extend flips while the
-          // other fingers stay curled. A steady straight index is 'point'
-          // (starlight); only the repeated hooking motion draws a photo.
-          (function () {
-            function dd(a, b) { var ex = lm[a].x - lm[b].x, ey = lm[a].y - lm[b].y; return Math.sqrt(ex * ex + ey * ey); }
-            var st = dd(8, 0) > dd(6, 0) * 1.18 ? 'ext' : (dd(8, 0) < dd(6, 0) * 1.0 ? 'curl' : lastIdxState);
-            var midCurl = !(dd(12, 0) > dd(10, 0) * 1.18);
-            if (midCurl && st && st !== lastIdxState) {
-              if (lastIdxState) idxFlips.push(now);
-              lastIdxState = st;
+          prevIdxState = idxState;
+          var sliding = false;
+          if (prevPalm) {
+            var mdx = palm.x - prevPalm.x, mdy = palm.y - prevPalm.y;
+            /* open palm sliding: the tree follows the slide (mirrored x, like the preview) */
+            if (g === 'open' && (Math.abs(mdx) > 0.004 || Math.abs(mdy) > 0.004)) {
+              targetRotY += -mdx * 5.0;
+              targetRotX = Math.max(-0.32, Math.min(0.38, targetRotX + mdy * 2.4));
+              lastSlideAt = now; sliding = true; lastInteract = elapsed;
             }
-            while (idxFlips.length && now - idxFlips[0] > 1300) idxFlips.shift();
-            if (idxFlips.length >= 3 && now > beckonCooldownUntil) {
-              beckonCooldownUntil = now + 2500;
-              idxFlips = [];
-              drawRandomPhoto();
-            }
-          })();
-          var held = now - gestureSince;
-          if (g === 'open') {
-            var cx = lm[9].x, cy = lm[9].y;
-            if (lastPalm) {
-              var dx = -(cx - lastPalm.x), dy = cy - lastPalm.y;
-              if (Math.abs(dx) > 0.0015 || Math.abs(dy) > 0.0015) {
-                targetRotY += dx * 3.4;
-                targetRotX = Math.max(-0.32, Math.min(0.38, targetRotX + dy * 2.2));
-                lastInteract = elapsed;
+            /* wave: quick left-right direction flips of the palm */
+            if (waveLastX !== null) {
+              var wdx = palm.x - waveLastX;
+              if (Math.abs(wdx) > 0.012) {
+                var dir = wdx > 0 ? 1 : -1;
+                if (waveLastDir !== 0 && dir !== waveLastDir) waveFlips.push(now);
+                waveLastDir = dir;
               }
             }
-            lastPalm = { x: cx, y: cy };
-            palmHist.push({ x: cx, t: now });
-            while (palmHist.length && now - palmHist[0].t > 1100) palmHist.shift();
-            if (now > waveCooldownUntil && countWaveReversals() >= 3) {
-              waveCooldownUntil = now + 2000;
-              palmHist = [];
-              triggerShake();
-              setTag('👋 挥手摇一摇 · 雪花抖落啦');
-              return;
-            }
-            if (held > 300 && !nebulaFired && palmStart && Math.hypot(cx - palmStart.x, cy - palmStart.y) < 0.035) {
-              nebulaFired = true;
-              if (nebulaTarget < 0.5) setNebula(true);
-            }
-            setTag(nebulaTarget > 0.5 ? '🖐️ 张开手掌 · 已散成星云（握拳聚回来）' : '🖐️ 张开手掌 · 滑动旋转 / 停住散成星云');
-            return;
+            waveLastX = palm.x;
           }
-          lastPalm = null;
-          if (g === 'fist') {
-            setTag('✊ 握拳 · 聚成圣诞树');
-            if (held > 300 && nebulaTarget > 0.5) setNebula(false);
-          } else if (g === 'scissors') {
-            setTag('✌️ 剪刀手 · 放烟花');
-            if (held > 280 && now > fxCooldownUntil) { fxCooldownUntil = now + 1300; spawnFirework(); }
-          } else if (g === 'thumbsup') {
-            setTag('👍 点赞 · 爱心雨');
-            if (held > 280 && now > fxCooldownUntil) { fxCooldownUntil = now + 3200; startHeartRain(now / 1000); }
-          } else if (g === 'beckon') {
-            setTag('🪝 勾手指 · 随机抽照片');
-            if (held > 300 && now > beckonCooldownUntil) { beckonCooldownUntil = now + 2500; drawRandomPhoto(); }
-          } else if (g === 'point') {
-            setTag('☝️ 食指指向 · 指尖星光');
-            if (held > 180 && now - lastPointAt > 60) {
-              lastPointAt = now;
-              sparkleAtNDC((1 - lm[8].x) * 2 - 1, -(lm[8].y * 2 - 1));
-            }
-          } else {
-            setTag('✋ 手势识别中…');
+          prevPalm = palm;
+          waveFlips = waveFlips.filter(function (t) { return now - t < 1100; });
+          if (waveFlips.length >= 3 && now - lastFxAt > 1600) {
+            waveFlips = []; lastFxAt = now;
+            shakeTree();
+            fxTag('👋 挥手摇一摇 · 雪花抖落啦');
           }
+          if (g !== lastGesture) { lastGesture = g; gestureSince = now; }
+          if (now < tagOverrideUntil) setTag(tagOverrideText);
+          else if (g && GESTURE_NAMES[g]) setTag(GESTURE_NAMES[g] + (g === 'open' && sliding ? ' · 滑动旋转中' : ''));
+          else setTag('✋ 手势识别中…');
+          if (g === 'point') { starlightAt(lm); return; }
+          if (now - gestureSince < 280) return;
+          if (g === 'open' && nebulaTarget < 0.5 && now - lastSlideAt > 450) setNebula(true);
+          else if (g === 'fist' && nebulaTarget > 0.5 && now - lastHookAt > 800) setNebula(false);
+          else if (g === 'scissors' && now - lastFxAt > 1400) { lastFxAt = now; launchFirework(); fxTag('✌️ 剪刀手 · 烟花绽放'); }
+          else if (g === 'thumbsup' && now - lastHeartAt > 5000) { lastHeartAt = now; startHeartRain(); fxTag('👍 点赞 · 爱心雨来了'); }
         }
         function stopGesture() {
           gestureOn = false;
